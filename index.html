@@ -3,795 +3,528 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>レシピカード</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <title>卵・トマト・大根で作る夕飯とお弁当の献立</title>
   <style>
     :root {
-      --cream: #fdf6ec;
-      --warm-white: #fffaf4;
-      --ink: #1a1208;
-      --brown: #6b4226;
-      --amber: #c8832a;
-      --amber-light: #f0c87a;
-      --sage: #7a9e7e;
-      --rust: #c0532a;
-      --border: #d9c4a8;
-      --shadow: rgba(107, 66, 38, 0.12);
+      --paper: #f7f2e8;
+      --card: #fffdf8;
+      --ink: #2e2418;
+      --brown: #7b5332;
+      --gold: #d2a15c;
+      --green: #7b9b71;
+      --line: #dbc7ac;
+      --accent: #f5e6c8;
+      --shadow: rgba(73, 49, 28, 0.14);
+      --soft-red: #fff3ef;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
-      background: var(--cream);
-      font-family: 'Zen Kaku Gothic New', sans-serif;
-      color: var(--ink);
+      margin: 0;
       min-height: 100vh;
-      padding: 40px 20px 80px;
+      padding: 32px 16px 48px;
+      background:
+        radial-gradient(circle at top left, rgba(210, 161, 92, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(123, 155, 113, 0.18), transparent 30%),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Yu Gothic UI", "Hiragino Sans", sans-serif;
+      line-height: 1.7;
     }
 
-    /* ── 背景テクスチャ ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(200,131,42,0.06) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(122,158,126,0.06) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .page-title {
-      text-align: center;
-      font-family: 'Noto Serif JP', serif;
-      font-size: 13px;
-      letter-spacing: 0.4em;
-      color: var(--amber);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .page-heading {
-      text-align: center;
-      font-family: 'Noto Serif JP', serif;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--brown);
-      letter-spacing: 0.1em;
-      margin-bottom: 48px;
-    }
-
-    .template-note {
-      max-width: 760px;
-      margin: 0 auto 28px;
-      padding: 14px 18px;
-      background: rgba(255, 250, 244, 0.92);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--amber);
-      color: #6a5644;
-      line-height: 1.8;
-      font-size: 13px;
-      box-shadow: 0 6px 18px rgba(107, 66, 38, 0.06);
-    }
-
-    /* ── カードグリッド ── */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 32px;
-      max-width: 1100px;
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
     }
 
-    /* ── レシピカード ── */
+    .eyebrow {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--brown);
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      text-align: center;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.3;
+      color: var(--brown);
+    }
+
     .card {
-      background: var(--warm-white);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 2px 12px var(--shadow), 0 0 0 4px var(--warm-white), 0 0 0 5px var(--border);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 28px var(--shadow), 0 0 0 4px var(--warm-white), 0 0 0 5px var(--border);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .card:nth-child(2) { animation-delay: 0.1s; }
-    .card:nth-child(3) { animation-delay: 0.2s; }
-    .card:nth-child(4) { animation-delay: 0.3s; }
-
-    /* ── カードヘッダー ── */
-    .card-header {
-      background: var(--brown);
-      padding: 20px 24px 16px;
-      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px var(--shadow);
       overflow: hidden;
     }
 
-    .card-header-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+    .hero {
+      padding: 28px 28px 20px;
+      background:
+        linear-gradient(135deg, rgba(123, 83, 50, 0.95), rgba(98, 71, 44, 0.95)),
+        var(--brown);
+      color: #fffdf7;
     }
 
-    .card-header::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 6px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--amber) 0px, var(--amber) 6px,
-        transparent 6px, transparent 12px
-      );
+    .category {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #f5dfb8;
     }
 
-    .card-category {
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      color: var(--amber-light);
-      margin-bottom: 6px;
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.35;
     }
 
-    .card-title {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.4;
+    .hero p {
+      margin: 14px 0 0;
+      max-width: 56ch;
+      color: #f9ecd6;
+      font-size: 15px;
     }
 
-    .card-delete {
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .card-delete:hover {
-      background: rgba(255,255,255,0.18);
-      transform: translateY(-1px);
-    }
-
-    /* ── バッジ行 ── */
-    .card-badges {
+    .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      padding: 18px 28px 0;
     }
 
     .badge {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 2px;
-      letter-spacing: 0.02em;
-    }
-
-    .badge-time  { background: #fff3e0; color: var(--rust);  border: 1px solid #f0c87a; }
-    .badge-kcal  { background: #fce8e8; color: #b03030;      border: 1px solid #e8a0a0; }
-    .badge-serve { background: #e8f4ea; color: #3a7d44;      border: 1px solid #a8d4b0; }
-
-    /* ── 本文エリア ── */
-    .card-body { padding: 20px 24px; }
-
-    /* 栄養ポイント */
-    .nutrition-note {
-      font-size: 12px;
-      color: var(--sage);
-      font-weight: 700;
-      background: #f0f7f1;
-      border-left: 3px solid var(--sage);
-      padding: 8px 12px;
-      margin-bottom: 18px;
-      border-radius: 0 2px 2px 0;
-    }
-
-    /* セクションラベル */
-    .section-label {
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      color: var(--amber);
-      font-weight: 700;
-      margin-bottom: 8px;
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* 食材リスト */
-    .ingredients {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 12px;
-    }
-
-    .ingredients li {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--brown);
       font-size: 13px;
-      padding: 3px 0;
-      border-bottom: 1px dotted var(--border);
-      display: flex;
-      justify-content: space-between;
+      font-weight: 700;
     }
 
-    .ingredient-name  { color: var(--ink); }
-    .ingredient-amount { color: var(--brown); font-weight: 700; font-size: 12px; }
+    .content {
+      padding: 24px 28px 30px;
+    }
 
-    /* 調味料 */
+    .note {
+      margin: 0 0 24px;
+      padding: 14px 16px;
+      background: #eef5ec;
+      border-left: 5px solid var(--green);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      padding: 18px 18px 16px;
+      background: #fffaf1;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .panel h3,
+    .dish-header h3,
+    .tips h3,
+    .search h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: var(--brown);
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
     .seasonings {
-      font-size: 12px;
-      color: #666;
-      line-height: 1.8;
+      margin: 0;
+      font-size: 14px;
     }
 
-    /* 手順 */
-    .steps { list-style: none; }
+    .dish + .dish {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .dish-header {
+      margin-bottom: 16px;
+    }
+
+    .dish-label {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--brown);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .dish-title {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 28px);
+      letter-spacing: 0.02em;
+      color: var(--brown);
+    }
+
+    .dish-intro {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #5d4a38;
+    }
+
+    .menu-list,
+    .keyword-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .menu-list li,
+    .keyword-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff7ea;
+      border: 1px solid #ecd2ab;
+    }
+
+    .menu-list li + li,
+    .keyword-list li + li {
+      margin-top: 10px;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
 
     .steps li {
-      display: flex;
-      gap: 12px;
-      font-size: 13px;
-      line-height: 1.7;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      margin-top: 0;
+      padding: 0 0 14px 52px;
+      min-height: 38px;
     }
 
-    .steps li:last-child { border-bottom: none; }
+    .steps li + li {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
 
-    .step-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      background: var(--brown);
-      color: #fff;
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-
-    /* 買い足し */
-    .buylist {
-      font-size: 12px;
-      background: #fff8f0;
-      border: 1px dashed var(--amber);
-      border-radius: 2px;
-      padding: 8px 12px;
-      color: var(--rust);
-    }
-
-    /* Cookpadリンク */
-    .cookpad-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 20px;
-      padding: 10px;
-      background: #fff0f0;
-      border: 1px solid #f5bfbf;
-      border-radius: 2px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #e03c3c;
-      text-decoration: none;
-      letter-spacing: 0.05em;
-      transition: background 0.2s;
-    }
-
-    .cookpad-link:hover { background: #ffe0e0; }
-
-    /* ── 追加ボタン ── */
-    .add-btn-wrap {
-      text-align: center;
-      margin-top: 40px;
-    }
-
-    .add-btn {
       background: var(--brown);
       color: #fff;
-      border: none;
-      padding: 14px 40px;
-      font-family: 'Zen Kaku Gothic New', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .tips {
+      margin: 24px 0;
+      padding: 18px;
+      background: linear-gradient(135deg, #fff7ea, #fff2dc);
+      border-radius: 16px;
+      border: 1px solid #ecd2ab;
+    }
+
+    .tips p {
+      margin: 0;
       font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      cursor: pointer;
-      border-radius: 2px;
-      transition: background 0.2s, transform 0.15s;
     }
 
-    .add-btn:hover { background: var(--amber); transform: translateY(-2px); }
-
-    /* ── モーダル ── */
-    .modal-overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(26,18,8,0.6);
-      backdrop-filter: blur(3px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    .storage-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
     }
 
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--warm-white);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      animation: modalIn 0.3s ease;
+    .storage-list li + li {
+      margin-top: 10px;
     }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to   { opacity: 1; transform: scale(1)    translateY(0); }
+    .storage-list strong {
+      color: var(--brown);
     }
 
-    .modal-header {
-      background: var(--brown);
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .search {
+      margin-top: 24px;
+      padding: 18px;
+      background: var(--soft-red);
+      border: 1px solid #f0c7bb;
+      border-radius: 16px;
+      font-size: 14px;
     }
 
-    .modal-header h2 {
-      font-family: 'Noto Serif JP', serif;
-      color: #fff;
-      font-size: 16px;
+    .search p {
+      margin: 0 0 12px;
     }
 
-    .modal-close {
-      background: none; border: none;
-      color: var(--amber-light);
-      font-size: 22px;
-      cursor: pointer;
-      line-height: 1;
+    .search h3 {
+      margin-bottom: 10px;
     }
 
-    .modal-body { padding: 24px; }
-
-    .form-group { margin-bottom: 16px; }
-
-    .form-group label {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      color: var(--amber);
-      font-weight: 700;
-      margin-bottom: 6px;
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #6f5d4e;
     }
 
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      background: var(--cream);
-      font-family: 'Zen Kaku Gothic New', sans-serif;
-      font-size: 13px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s;
-    }
+    @media (max-width: 720px) {
+      .hero,
+      .content,
+      .badges {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
 
-    .form-group input:focus,
-    .form-group textarea:focus { border-color: var(--amber); }
-
-    .form-group textarea { resize: vertical; min-height: 70px; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-
-    .modal-footer {
-      padding: 16px 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn-cancel {
-      background: none;
-      border: 1px solid var(--border);
-      padding: 9px 20px;
-      font-family: 'Zen Kaku Gothic New', sans-serif;
-      font-size: 13px;
-      cursor: pointer;
-      border-radius: 2px;
-      color: #888;
-    }
-
-    .btn-save {
-      background: var(--brown);
-      color: #fff;
-      border: none;
-      padding: 9px 24px;
-      font-family: 'Zen Kaku Gothic New', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border-radius: 2px;
-      letter-spacing: 0.1em;
-      transition: background 0.2s;
-    }
-
-    .btn-save:hover { background: var(--amber); }
-
-    /* ── 印刷 ── */
-    @media print {
-      .add-btn-wrap, .modal-overlay, .cookpad-link, .card-delete, .template-note { display: none !important; }
-      .card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
-      body { background: #fff; }
-    }
-
-    /* ── レスポンシブ ── */
-    @media (max-width: 480px) {
-      .cards { grid-template-columns: 1fr; }
-      .ingredients { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <main class="wrap">
+    <p class="eyebrow">FAMILY RECIPE CARD</p>
+    <h1>卵・トマト・大根で作る<br>夕飯とお弁当に回せる献立</h1>
 
-  <p class="page-title">My Recipe Collection</p>
-  <h1 class="page-heading">わたしのレシピ帳</h1>
-  <p class="template-note">追加したレシピカードは、このブラウザ内に自動保存されます。別のブラウザや端末には同期されないため、必要に応じて印刷やPDF保存も併用してください。</p>
-
-  <div class="cards" id="cardContainer">
-
-    <!-- ── サンプルカード1 ── -->
     <article class="card">
-      <div class="card-header">
-        <p class="card-category">和食 · 汁物＋副菜</p>
-        <h2 class="card-title">大根と卵の味噌汁<br>＋ブロッコリーのごま和え</h2>
+      <section class="hero">
+        <p class="category">3 DISH SET | 2〜3人分 | 翌日のお弁当向き</p>
+        <h2>トマトとじゃがいもの厚焼きオムレツを主役にした<br>作り置きしやすい和洋ミックス献立</h2>
+        <p>
+          卵、トマト、大根、玉ねぎ、じゃがいも、切り干し大根を使って、
+          今日の夕飯から明日のお弁当までつなげやすい献立です。
+          水分が出にくい主菜と、味がなじむ副菜を中心に組みました。
+        </p>
+      </section>
+
+      <div class="badges">
+        <span class="badge">調理時間 約40分</span>
+        <span class="badge">夕飯 + 弁当1〜2人分</span>
+        <span class="badge">買い足しなし</span>
       </div>
-      <div class="card-badges">
-        <span class="badge badge-time">⏱ 15分</span>
-        <span class="badge badge-kcal">🔥 約180kcal</span>
-        <span class="badge badge-serve">👥 4人分</span>
-      </div>
-      <div class="card-body">
-        <p class="nutrition-note">🥗 野菜たっぷり。ビタミンC・食物繊維が豊富。たんぱく質約8g・脂質約9g・炭水化物約12g</p>
 
-        <p class="section-label">食材</p>
-        <ul class="ingredients">
-          <li><span class="ingredient-name">大根</span><span class="ingredient-amount">1/4本</span></li>
-          <li><span class="ingredient-name">卵</span><span class="ingredient-amount">4個</span></li>
-          <li><span class="ingredient-name">ブロッコリー</span><span class="ingredient-amount">1株</span></li>
-          <li><span class="ingredient-name">だし</span><span class="ingredient-amount">800ml</span></li>
-        </ul>
+      <section class="content">
+        <p class="note">
+          調味料は油、塩、こしょう、しょうゆ、砂糖、みそがある前提です。
+          オムレツはしっかり火を通し、副菜は汁気を飛ばし気味に仕上げると、
+          翌日も詰めやすくなります。
+        </p>
 
-        <p class="section-label">調味料</p>
-        <p class="seasonings">味噌 大さじ4、ごま油 小さじ2、醤油 小さじ1、砂糖 小さじ1/2</p>
+        <div class="grid">
+          <section class="panel">
+            <h3>献立</h3>
+            <ul class="menu-list">
+              <li><strong>主菜:</strong> トマトとじゃがいもの厚焼きオムレツ</li>
+              <li><strong>副菜:</strong> 切り干し大根と玉ねぎの甘辛煮</li>
+              <li><strong>汁物:</strong> 大根・玉ねぎ・トマトのスープ</li>
+            </ul>
+          </section>
 
-        <p class="section-label">作り方</p>
-        <ol class="steps">
-          <li><span class="step-num">1</span><span>大根を短冊切りにしてだしで煮る。沸騰したら溶き卵を流し入れ、味噌を溶く。</span></li>
-          <li><span class="step-num">2</span><span>ブロッコリーを小房に分けて塩茹でし、水気を切る。</span></li>
-          <li><span class="step-num">3</span><span>醤油・砂糖・ごま油でブロッコリーを和えて完成。</span></li>
-        </ol>
+          <section class="panel">
+            <h3>全体の使い方</h3>
+            <ul>
+              <li>副菜を先に作って冷まし、味をなじませる。</li>
+              <li>汁物を煮ている間に主菜を焼くと効率がよい。</li>
+              <li>翌日のお弁当には主菜と副菜を優先して回す。</li>
+            </ul>
+          </section>
+        </div>
 
-        <p class="section-label">買い足し</p>
-        <p class="buylist">すりごま（なければごま油のみでも可）</p>
+        <section class="dish">
+          <header class="dish-header">
+            <p class="dish-label">主菜</p>
+            <h3 class="dish-title">トマトとじゃがいもの厚焼きオムレツ</h3>
+            <p class="dish-intro">
+              じゃがいもで食べごたえを出し、トマトの水分は先に飛ばして、
+              お弁当に入れても崩れにくい仕上がりにします。
+            </p>
+          </header>
 
-        <a class="cookpad-link" href="https://cookpad.com/search/大根%20卵%20味噌汁%20ブロッコリー%20ごま和え" target="_blank">
-          🔍 Cookpadで検索して保存
-        </a>
-      </div>
+          <div class="grid">
+            <section class="panel">
+              <h3>材料</h3>
+              <ul>
+                <li>卵 4〜5個</li>
+                <li>じゃがいも 2個</li>
+                <li>玉ねぎ 1/2個</li>
+                <li>トマト 1個</li>
+                <li>油 大さじ1</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h3>味つけ</h3>
+              <p class="seasonings">
+                塩 小さじ1/3<br>
+                こしょう 少々<br>
+                しょうゆ 小さじ1
+              </p>
+            </section>
+          </div>
+
+          <section class="panel">
+            <h3>作り方</h3>
+            <ol class="steps">
+              <li>じゃがいもは薄切りにし、耐熱容器で 3〜4 分ほどレンジ加熱して火を通りやすくする。</li>
+              <li>玉ねぎは薄切り、トマトは角切りにする。トマトは種まわりの水分が多ければ軽く落とす。</li>
+              <li>フライパンに油を熱し、玉ねぎとじゃがいもを炒める。軽く色づいたらトマトを加え、水分を飛ばすように炒める。</li>
+              <li>卵に塩、こしょう、しょうゆを混ぜて流し入れ、ふたをして弱火で焼く。</li>
+              <li>表面が固まったら裏返すか折りたたみ、中心までしっかり火を通す。冷めてから切り分ける。</li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="dish">
+          <header class="dish-header">
+            <p class="dish-label">副菜</p>
+            <h3 class="dish-title">切り干し大根と玉ねぎの甘辛煮</h3>
+            <p class="dish-intro">
+              汁気をしっかり飛ばしておくと、お弁当箱に入れやすく、
+              翌日にはさらに味がなじみます。
+            </p>
+          </header>
+
+          <div class="grid">
+            <section class="panel">
+              <h3>材料</h3>
+              <ul>
+                <li>切り干し大根 30g</li>
+                <li>玉ねぎ 1/2個</li>
+                <li>油 小さじ1</li>
+                <li>切り干し大根の戻し汁 150ml</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h3>味つけ</h3>
+              <p class="seasonings">
+                しょうゆ 大さじ1と1/2<br>
+                砂糖 小さじ2
+              </p>
+            </section>
+          </div>
+
+          <section class="panel">
+            <h3>作り方</h3>
+            <ol class="steps">
+              <li>切り干し大根はさっと洗って 10 分ほど戻し、水気をしっかりしぼって食べやすく切る。</li>
+              <li>玉ねぎを薄切りにし、鍋またはフライパンで油を熱してしんなりするまで炒める。</li>
+              <li>切り干し大根を加えて軽く炒め、戻し汁、しょうゆ、砂糖を加える。</li>
+              <li>中火で汁気がほぼなくなるまで煮て、火を止めて冷ます。</li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="dish">
+          <header class="dish-header">
+            <p class="dish-label">汁物</p>
+            <h3 class="dish-title">大根・玉ねぎ・トマトのスープ</h3>
+            <p class="dish-intro">
+              大根と玉ねぎの甘みをベースに、トマトの酸味を最後に足して
+              すっきりまとめる汁物です。みそ味にも塩味にもできます。
+            </p>
+          </header>
+
+          <div class="grid">
+            <section class="panel">
+              <h3>材料</h3>
+              <ul>
+                <li>大根 5cmほど</li>
+                <li>玉ねぎ 1/2個</li>
+                <li>トマト 1個</li>
+                <li>水 600ml</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h3>味つけ</h3>
+              <p class="seasonings">
+                塩 少々<br>
+                こしょう 少々<br>
+                みそ味にする場合は みそ 大さじ1と1/2〜2
+              </p>
+            </section>
+          </div>
+
+          <section class="panel">
+            <h3>作り方</h3>
+            <ol class="steps">
+              <li>大根はいちょう切り、玉ねぎは薄切り、トマトはざく切りにする。</li>
+              <li>鍋に水、大根、玉ねぎを入れて火にかけ、やわらかくなるまで煮る。</li>
+              <li>トマトを加えて 2〜3 分煮る。</li>
+              <li>塩、こしょうで味を整える。みそ味にする場合は火を弱めてみそを溶き入れ、沸騰させない。</li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="tips">
+          <h3>段取り</h3>
+          <ol class="steps">
+            <li>最初に切り干し大根を戻し、じゃがいもをレンジ加熱しておく。</li>
+            <li>副菜を先に作って冷ましながら味をなじませる。</li>
+            <li>次に汁物を火にかけ、大根をやわらかくする。</li>
+            <li>最後に主菜のオムレツを焼き、粗熱が取れてから切る。</li>
+          </ol>
+        </section>
+
+        <div class="grid">
+          <section class="tips">
+            <h3>保存とお弁当メモ</h3>
+            <ul class="storage-list">
+              <li><strong>オムレツ:</strong> 半熟にせず中心まで火を通し、冷めてから切って詰める。</li>
+              <li><strong>甘辛煮:</strong> 汁気をよく切って保存容器へ。翌日のほうが味がまとまりやすい。</li>
+              <li><strong>スープ:</strong> 弁当向きではないので、その日のうちに食べ切るのがおすすめ。</li>
+            </ul>
+          </section>
+
+          <section class="search">
+            <h3>Cookpad 検索語</h3>
+            <ul class="keyword-list">
+              <li>じゃがいも 玉ねぎ トマト オムレツ</li>
+              <li>切り干し大根 玉ねぎ 煮物</li>
+              <li>大根 トマト スープ</li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="footer-note">
+          GitHub Pages 用に出力したレシピページです。スマートフォンでも読みやすいように 1 カラムへ切り替わります。
+        </p>
+      </section>
     </article>
-
-    <!-- ── サンプルカード2 ── -->
-    <article class="card">
-      <div class="card-header">
-        <p class="card-category">洋風 · 主菜＋副菜</p>
-        <h2 class="card-title">ブロッコリーと卵の<br>マヨ炒め＋大根サラダ</h2>
-      </div>
-      <div class="card-badges">
-        <span class="badge badge-time">⏱ 20分</span>
-        <span class="badge badge-kcal">🔥 約260kcal</span>
-        <span class="badge badge-serve">👥 4人分</span>
-      </div>
-      <div class="card-body">
-        <p class="nutrition-note">🥗 卵＋ブロッコリーでたんぱく質・ビタミンを一度に。たんぱく質約12g・脂質約18g・炭水化物約10g</p>
-
-        <p class="section-label">食材</p>
-        <ul class="ingredients">
-          <li><span class="ingredient-name">ブロッコリー</span><span class="ingredient-amount">1株</span></li>
-          <li><span class="ingredient-name">卵</span><span class="ingredient-amount">4個</span></li>
-          <li><span class="ingredient-name">大根</span><span class="ingredient-amount">1/4本</span></li>
-        </ul>
-
-        <p class="section-label">調味料</p>
-        <p class="seasonings">マヨネーズ 大さじ3、塩 少々、コショウ 少々、ごま油 小さじ1、醤油 小さじ1、砂糖 小さじ1/2</p>
-
-        <p class="section-label">作り方</p>
-        <ol class="steps">
-          <li><span class="step-num">1</span><span>ブロッコリーを小房に分けてフライパンで炒め、溶き卵を加えてマヨネーズで炒め合わせ、塩コショウで調味。</span></li>
-          <li><span class="step-num">2</span><span>大根を千切りにして塩もみし、水気を絞る。</span></li>
-          <li><span class="step-num">3</span><span>ごま油・醤油・砂糖で大根サラダを和えて完成。</span></li>
-        </ol>
-
-        <p class="section-label">買い足し</p>
-        <p class="buylist">不要</p>
-
-        <a class="cookpad-link" href="https://cookpad.com/search/ブロッコリー%20卵%20マヨ炒め%20大根サラダ" target="_blank">
-          🔍 Cookpadで検索して保存
-        </a>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- 追加ボタン -->
-  <div class="add-btn-wrap">
-    <button class="add-btn" onclick="openModal()">＋ レシピを追加する</button>
-  </div>
-
-  <!-- ── モーダル ── -->
-  <div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>新しいレシピを追加</h2>
-        <button class="modal-close" onclick="closeModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label>レシピ名 *</label>
-          <input type="text" id="f-title" placeholder="例：豚キムチ炒め">
-        </div>
-        <div class="form-group">
-          <label>カテゴリ</label>
-          <input type="text" id="f-cat" placeholder="例：和食 · 主菜">
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>調理時間</label>
-            <input type="text" id="f-time" placeholder="例：20分">
-          </div>
-          <div class="form-group">
-            <label>カロリー（目安）</label>
-            <input type="text" id="f-kcal" placeholder="例：約320kcal">
-          </div>
-          <div class="form-group">
-            <label>人数</label>
-            <input type="text" id="f-serve" placeholder="例：4人分">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>栄養ポイント</label>
-          <input type="text" id="f-nutrition" placeholder="例：鉄分・たんぱく質が豊富">
-        </div>
-        <div class="form-group">
-          <label>食材（改行で区切る、「食材名 分量」の形式）</label>
-          <textarea id="f-ingredients" placeholder="豚肉 200g&#10;玉ねぎ 1個&#10;にんじん 1/2本"></textarea>
-        </div>
-        <div class="form-group">
-          <label>調味料</label>
-          <textarea id="f-seasonings" placeholder="醤油 大さじ2、みりん 大さじ1、酒 大さじ1"></textarea>
-        </div>
-        <div class="form-group">
-          <label>作り方（改行で区切る）</label>
-          <textarea id="f-steps" placeholder="玉ねぎとにんじんを切る。&#10;豚肉を炒める。&#10;野菜を加えて調味料で仕上げる。"></textarea>
-        </div>
-        <div class="form-group">
-          <label>買い足し必要なもの</label>
-          <input type="text" id="f-buy" placeholder="不要 または 必要なもの">
-        </div>
-        <div class="form-group">
-          <label>Cookpad検索ワード</label>
-          <input type="text" id="f-cookpad" placeholder="例：豚肉 玉ねぎ 甘辛炒め">
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
-        <button class="btn-save" onclick="addCard()">保存する</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'recipe-suggest-user-cards-v1';
-
-    function openModal() {
-      document.getElementById('modal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modal').classList.remove('open');
-    }
-
-    function closeOnOverlay(e) {
-      if (e.target === document.getElementById('modal')) closeModal();
-    }
-
-    function val(id) {
-      return document.getElementById(id).value.trim();
-    }
-
-    function escapeHtml(value) {
-      return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function makeRecipeId() {
-      return `recipe-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
-    }
-
-    function splitLines(value) {
-      return value.split('\n').map(line => line.trim()).filter(Boolean);
-    }
-
-    function parseIngredients(value) {
-      return splitLines(value).map(line => {
-        const parts = line.split(/\s+/);
-        const amount = parts.length > 1 ? parts.pop() : '';
-        const name = parts.join(' ') || line;
-        return { name, amount };
-      });
-    }
-
-    function loadSavedCards() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveSavedCards(cards) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
-    }
-
-    function deleteSavedCard(id, cardElement) {
-      const shouldDelete = window.confirm('この追加レシピを削除しますか？');
-      if (!shouldDelete) return;
-      const nextCards = loadSavedCards().filter(card => card.id !== id);
-      saveSavedCards(nextCards);
-      cardElement.remove();
-    }
-
-    function renderCard(recipe, { append = true } = {}) {
-      const ingHTML = (recipe.ingredients || []).map(item =>
-        `<li><span class="ingredient-name">${escapeHtml(item.name)}</span><span class="ingredient-amount">${escapeHtml(item.amount)}</span></li>`
-      ).join('');
-
-      const stepsHTML = (recipe.steps || []).map((step, index) =>
-        `<li><span class="step-num">${index + 1}</span><span>${escapeHtml(step)}</span></li>`
-      ).join('');
-
-      const cookpadLink = recipe.cookpad
-        ? `<a class="cookpad-link" href="https://cookpad.com/search/${encodeURIComponent(recipe.cookpad)}" target="_blank" rel="noreferrer">🔍 Cookpadで検索して保存</a>`
-        : '';
-
-      const card = document.createElement('article');
-      card.className = 'card';
-      if (recipe.userCard) {
-        card.dataset.userCard = 'true';
-      }
-      card.innerHTML = `
-        <div class="card-header">
-          <div class="card-header-top">
-            <div>
-              <p class="card-category">${escapeHtml(recipe.category || 'その他')}</p>
-              <h2 class="card-title">${escapeHtml(recipe.title || '').replace(/\n/g, '<br>')}</h2>
-            </div>
-            ${recipe.userCard ? '<button class="card-delete" type="button">削除</button>' : ''}
-          </div>
-        </div>
-        <div class="card-badges">
-          <span class="badge badge-time">⏱ ${escapeHtml(recipe.time || '—')}</span>
-          <span class="badge badge-kcal">🔥 ${escapeHtml(recipe.kcal || '—')}</span>
-          <span class="badge badge-serve">👥 ${escapeHtml(recipe.serve || '—')}</span>
-        </div>
-        <div class="card-body">
-          ${recipe.nutrition ? `<p class="nutrition-note">🥗 ${escapeHtml(recipe.nutrition)}</p>` : ''}
-          ${ingHTML ? `<p class="section-label">食材</p><ul class="ingredients">${ingHTML}</ul>` : ''}
-          ${recipe.seasonings ? `<p class="section-label">調味料</p><p class="seasonings">${escapeHtml(recipe.seasonings)}</p>` : ''}
-          ${stepsHTML ? `<p class="section-label">作り方</p><ol class="steps">${stepsHTML}</ol>` : ''}
-          <p class="section-label">買い足し</p>
-          <p class="buylist">${escapeHtml(recipe.buy || '不要')}</p>
-          ${cookpadLink}
-        </div>
-      `;
-
-      if (recipe.userCard) {
-        const deleteButton = card.querySelector('.card-delete');
-        deleteButton.addEventListener('click', () => deleteSavedCard(recipe.id, card));
-      }
-
-      if (append) {
-        document.getElementById('cardContainer').appendChild(card);
-      }
-      return card;
-    }
-
-    function restoreSavedCards() {
-      loadSavedCards().forEach(card => {
-        renderCard({ ...card, userCard: true });
-      });
-    }
-
-    function addCard() {
-      const title = val('f-title');
-      if (!title) { alert('レシピ名を入力してください'); return; }
-
-      const recipe = {
-        id: makeRecipeId(),
-        userCard: true,
-        title,
-        category: val('f-cat') || 'その他',
-        time: val('f-time') || '—',
-        kcal: val('f-kcal') || '—',
-        serve: val('f-serve') || '—',
-        nutrition: val('f-nutrition'),
-        ingredients: parseIngredients(val('f-ingredients')),
-        seasonings: val('f-seasonings'),
-        steps: splitLines(val('f-steps')),
-        buy: val('f-buy') || '不要',
-        cookpad: val('f-cookpad')
-      };
-
-      renderCard(recipe);
-      const savedCards = loadSavedCards();
-      savedCards.push(recipe);
-      saveSavedCards(savedCards);
-      closeModal();
-
-      // フォームリセット
-      ['f-title','f-cat','f-time','f-kcal','f-serve','f-nutrition',
-       'f-ingredients','f-seasonings','f-steps','f-buy','f-cookpad']
-        .forEach(id => document.getElementById(id).value = '');
-    }
-
-    restoreSavedCards();
-  </script>
+  </main>
 </body>
 </html>
